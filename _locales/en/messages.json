@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "YouTube UI Hide",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "Hide YouTube Shorts, comments, recommendations, home feed, sidebar, end screens and live chat. Watch Shorts as regular videos.",
+    "description": "Short description (max 132 characters)"
+  },
+  "cmdToggle": {
+    "message": "Turn the whole extension on/off",
+    "description": "Keyboard shortcut description"
+  }
+}

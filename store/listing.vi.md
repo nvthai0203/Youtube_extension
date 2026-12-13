@@ -2,11 +2,11 @@
 
 Văn bản để dán vào Chrome Web Store Developer Dashboard. Ô "Detailed description" của Store chỉ nhận văn bản thuần (không Markdown), nên phần mô tả nằm trong khối code bên dưới để copy nguyên văn.
 
-Cập nhật file này khi thêm hoặc bỏ tính năng.
+Cập nhật file này (và bản tiếng Anh `listing.en.md`) khi thêm hoặc bỏ tính năng.
 
 ## Mô tả ngắn
 
-Lấy từ `description` trong `manifest.json` (tối đa 132 ký tự, `npm run package` kiểm tra):
+Lấy từ `extDescription` trong `_locales/vi/messages.json` (tối đa 132 ký tự, `npm run package` kiểm tra):
 
 > Ẩn Shorts, bình luận, video đề xuất, trang chủ, sidebar, end screen, live chat. Xem Shorts như video thường. Có phím tắt bật/tắt.
 

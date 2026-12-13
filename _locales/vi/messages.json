@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "YouTube UI Hide",
+    "description": "Tên extension"
+  },
+  "extDescription": {
+    "message": "Ẩn Shorts, bình luận, video đề xuất, trang chủ, sidebar, end screen, live chat. Xem Shorts như video thường. Có phím tắt bật/tắt.",
+    "description": "Mô tả ngắn (tối đa 132 ký tự)"
+  },
+  "cmdToggle": {
+    "message": "Bật/tắt toàn bộ extension",
+    "description": "Mô tả phím tắt"
+  }
+}

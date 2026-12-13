@@ -10,7 +10,7 @@ import { crc32, deflateRawSync } from "node:zlib";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
 // Everything the extension needs at runtime; nothing else goes in the zip.
-const INCLUDE = ["manifest.json", "background", "content", "popup", "shared", "icons"];
+const INCLUDE = ["manifest.json", "_locales", "background", "content", "popup", "shared", "icons"];
 
 function fail(message) {
   console.error(`✖ ${message}`);
@@ -41,16 +41,74 @@ if (!/^\d+(\.\d+){0,3}$/.test(manifest.version || "")) {
   fail(`Invalid version "${manifest.version}" (expected 1-4 dot-separated integers)`);
 }
 
-// Chrome Web Store limits (counted in characters).
+// --- locales (chrome.i18n) --------------------------------------------------
+
+/** locale -> { lower-cased message key -> message } (Chrome matches keys case-insensitively). */
+const locales = {};
+const LOCALES_DIR = join(ROOT, "_locales");
+if (existsSync(LOCALES_DIR)) {
+  for (const dir of readdirSync(LOCALES_DIR, { withFileTypes: true })) {
+    if (!dir.isDirectory()) continue;
+    const file = `_locales/${dir.name}/messages.json`;
+    if (!existsSync(join(ROOT, file))) fail(`Missing ${file}`);
+    let raw;
+    try {
+      raw = JSON.parse(readFileSync(join(ROOT, file), "utf8"));
+    } catch (error) {
+      fail(`${file} is not valid JSON: ${error.message}`);
+    }
+    locales[dir.name] = Object.fromEntries(
+      Object.entries(raw).map(([key, value]) => [key.toLowerCase(), value?.message])
+    );
+  }
+}
+const localeNames = Object.keys(locales).sort();
+if (localeNames.length && !manifest.default_locale) {
+  fail("_locales exists but manifest.json has no default_locale");
+}
+if (manifest.default_locale && !locales[manifest.default_locale]) {
+  fail(`default_locale "${manifest.default_locale}" has no _locales/${manifest.default_locale}`);
+}
+
+/**
+ * The value of a manifest string in every locale: { locale: text }, or
+ * { "": text } when it is not a __MSG_key__ placeholder. Every locale must
+ * define the key, so no Store listing silently falls back to another language.
+ */
+function resolveAll(field, value) {
+  const match = /^__MSG_(\w+?)__$/.exec(value);
+  if (!match) return { "": value };
+  if (!localeNames.length) fail(`${field} uses ${value} but there is no _locales folder`);
+  const out = {};
+  for (const locale of localeNames) {
+    const message = locales[locale][match[1].toLowerCase()];
+    if (typeof message !== "string" || !message) {
+      fail(`_locales/${locale}/messages.json has no "${match[1]}" (used by ${field})`);
+    }
+    out[locale] = message;
+  }
+  return out;
+}
+
+// Chrome Web Store limits (counted in characters), checked in every locale.
 for (const [field, max] of [
   ["name", 75],
   ["short_name", 12],
   ["description", 132],
 ]) {
-  const value = manifest[field];
-  if (value !== undefined && [...value].length > max) {
-    fail(`manifest ${field} is ${[...value].length} characters (Store limit ${max})`);
+  if (manifest[field] === undefined) continue;
+  for (const [locale, text] of Object.entries(resolveAll(field, manifest[field]))) {
+    const length = [...text].length;
+    if (length > max) {
+      fail(`${field}${locale ? ` (${locale})` : ""} is ${length} characters (Store limit ${max})`);
+    }
   }
+}
+// Other localized strings only need to exist.
+if (manifest.action?.default_title)
+  resolveAll("action.default_title", manifest.action.default_title);
+for (const [name, command] of Object.entries(manifest.commands || {})) {
+  if (command.description) resolveAll(`commands.${name}.description`, command.description);
 }
 
 const files = [...new Set(INCLUDE.flatMap(listFiles))].sort();
@@ -142,7 +200,8 @@ function zip(entries) {
 const entries = files.map((name) => ({ name, data: readFileSync(join(ROOT, name)) }));
 const archive = zip(entries);
 
-const slug = String(manifest.name || "extension")
+const names = resolveAll("name", manifest.name || "extension");
+const slug = String(names[manifest.default_locale] ?? Object.values(names)[0])
   .toLowerCase()
   .replace(/[^a-z0-9]+/g, "-")
   .replace(/^-|-$/g, "");
