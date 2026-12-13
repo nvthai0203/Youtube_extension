@@ -8,7 +8,7 @@ Cập nhật file này (và bản tiếng Anh `listing.en.md`) khi thêm hoặc 
 
 Lấy từ `extDescription` trong `_locales/vi/messages.json` (tối đa 132 ký tự, `npm run package` kiểm tra):
 
-> Ẩn Shorts, bình luận, video đề xuất, trang chủ, sidebar, end screen, live chat. Xem Shorts như video thường. Có phím tắt bật/tắt.
+> Ẩn Shorts, bình luận, video đề xuất, trang chủ, thanh bên, màn hình kết thúc, trò chuyện trực tiếp. Xem Shorts như video thường.
 
 ## Mô tả chi tiết
 
@@ -21,8 +21,8 @@ NHỮNG GÌ BẠN CÓ THỂ ẨN
 • Video đề xuất: danh sách video đề xuất bên cạnh hoặc bên dưới video đang xem
 • Trang chủ: lưới video đề xuất trên trang chủ
 • Thanh bên: thanh điều hướng bên trái
-• End screen: các thẻ video, kênh hiện ở cuối video và thẻ thông tin trong trình phát
-• Live chat: khung trò chuyện trực tiếp và chat replay
+• Màn hình kết thúc: các thẻ video, kênh hiện ở cuối video và thẻ thông tin trong trình phát
+• Trò chuyện trực tiếp: khung trò chuyện trực tiếp và phát lại trò chuyện
 
 XEM SHORTS NHƯ VIDEO THƯỜNG
 Bật "Shorts → video thường" để mọi link Shorts được mở bằng trình phát video quen thuộc, với thanh tua, chỉnh tốc độ và chế độ rạp hát. Áp dụng cả khi bạn bấm vào một Short ngay trong YouTube lẫn khi mở link Short được chia sẻ. Nút Back vẫn đưa bạn về trang trước đó.
@@ -56,7 +56,7 @@ YouTube UI Hide là extension độc lập, không liên kết, không được 
 ### Single purpose (mục đích duy nhất)
 
 ```text
-Tùy chỉnh giao diện YouTube để giảm xao nhãng: ẩn các phần người dùng chọn (Shorts, bình luận, video đề xuất, trang chủ, thanh bên, end screen, live chat) và mở Shorts bằng trình phát video thường.
+Tùy chỉnh giao diện YouTube để giảm xao nhãng: ẩn các phần người dùng chọn (Shorts, bình luận, video đề xuất, trang chủ, thanh bên, màn hình kết thúc, trò chuyện trực tiếp) và mở Shorts bằng trình phát video thường.
 ```
 
 ### Permission justification (lý do dùng quyền)

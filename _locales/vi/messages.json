@@ -4,7 +4,7 @@
     "description": "Tên extension"
   },
   "extDescription": {
-    "message": "Ẩn Shorts, bình luận, video đề xuất, trang chủ, sidebar, end screen, live chat. Xem Shorts như video thường. Có phím tắt bật/tắt.",
+    "message": "Ẩn Shorts, bình luận, video đề xuất, trang chủ, thanh bên, màn hình kết thúc, trò chuyện trực tiếp. Xem Shorts như video thường.",
     "description": "Mô tả ngắn (tối đa 132 ký tự)"
   },
   "cmdToggle": {
@@ -58,7 +58,7 @@
     "description": "Popup switch label for hideShorts"
   },
   "hideShorts_desc": {
-    "message": "Ẩn Shorts trên feed, sidebar và shelf",
+    "message": "Ẩn Shorts trên trang chủ, thanh bên và các kệ video",
     "description": "Popup switch description for hideShorts"
   },
   "redirectShorts_label": {
@@ -70,7 +70,7 @@
     "description": "Popup switch description for redirectShorts"
   },
   "hideComments_label": {
-    "message": "Comments",
+    "message": "Bình luận",
     "description": "Popup switch label for hideComments"
   },
   "hideComments_desc": {
@@ -78,7 +78,7 @@
     "description": "Popup switch description for hideComments"
   },
   "hideRelated_label": {
-    "message": "Related videos",
+    "message": "Video đề xuất",
     "description": "Popup switch label for hideRelated"
   },
   "hideRelated_desc": {
@@ -86,7 +86,7 @@
     "description": "Popup switch description for hideRelated"
   },
   "hideHomeFeed_label": {
-    "message": "Home feed",
+    "message": "Trang chủ",
     "description": "Popup switch label for hideHomeFeed"
   },
   "hideHomeFeed_desc": {
@@ -94,7 +94,7 @@
     "description": "Popup switch description for hideHomeFeed"
   },
   "hideSidebar_label": {
-    "message": "Sidebar",
+    "message": "Thanh bên",
     "description": "Popup switch label for hideSidebar"
   },
   "hideSidebar_desc": {
@@ -102,19 +102,19 @@
     "description": "Popup switch description for hideSidebar"
   },
   "hideEndScreens_label": {
-    "message": "End screens",
+    "message": "Màn hình kết thúc",
     "description": "Popup switch label for hideEndScreens"
   },
   "hideEndScreens_desc": {
-    "message": "Ẩn end screen cards khi xem video",
+    "message": "Ẩn các thẻ video và kênh ở cuối video",
     "description": "Popup switch description for hideEndScreens"
   },
   "hideLiveChat_label": {
-    "message": "Live chat",
+    "message": "Trò chuyện trực tiếp",
     "description": "Popup switch label for hideLiveChat"
   },
   "hideLiveChat_desc": {
-    "message": "Ẩn khung live chat / chat replay",
+    "message": "Ẩn khung trò chuyện trực tiếp và phát lại trò chuyện",
     "description": "Popup switch description for hideLiveChat"
   }
 }

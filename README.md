@@ -6,15 +6,15 @@ Chrome extension (Manifest V3) để **ẩn / hiện** một số phần giao di
 
 Trong popup extension, bật công tắc để ẩn:
 
-| Toggle             | Ẩn gì                                                   |
-| ------------------ | ------------------------------------------------------- |
-| **Shorts**         | Shelf Shorts, mục Shorts trên sidebar, thẻ video Shorts |
-| **Comments**       | Khung bình luận dưới video                              |
-| **Related videos** | Video đề xuất (cột bên / dưới video)                    |
-| **Home feed**      | Lưới video trên trang chủ                               |
-| **Sidebar**        | Guide / mini-guide bên trái                             |
-| **End screens**    | End screen cards & overlays trong player                |
-| **Live chat**      | Live chat / chat replay                                 |
+| Công tắc (vi / en)                   | Ẩn gì                                                          |
+| ------------------------------------ | -------------------------------------------------------------- |
+| **Shorts**                           | Kệ Shorts, mục Shorts ở thanh điều hướng, thẻ video Shorts     |
+| **Bình luận** / Comments             | Khung bình luận dưới video                                     |
+| **Video đề xuất** / Related videos   | Video đề xuất (cột bên / dưới video)                           |
+| **Trang chủ** / Home feed            | Lưới video trên trang chủ                                      |
+| **Thanh bên** / Sidebar              | Thanh điều hướng bên trái (guide / mini-guide)                 |
+| **Màn hình kết thúc** / End screens  | Thẻ video, kênh ở cuối video và thẻ thông tin trong trình phát |
+| **Trò chuyện trực tiếp** / Live chat | Trò chuyện trực tiếp / phát lại trò chuyện                     |
 
 Công tắc tổng ở đầu popup bật/tắt toàn bộ extension mà không mất cài đặt từng mục; khi tắt, icon hiện badge **OFF**. Phím tắt mặc định: **Alt+Shift+Y** (đổi tại `chrome://extensions/shortcuts`).
 
