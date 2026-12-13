@@ -16,6 +16,10 @@ Trong popup extension, bật công tắc để ẩn:
 | **End screens** | End screen cards & overlays trong player |
 | **Live chat** | Live chat / chat replay |
 
+Công tắc tổng ở đầu popup bật/tắt toàn bộ extension mà không mất cài đặt từng mục; khi tắt, icon hiện badge **OFF**. Phím tắt mặc định: **Alt+Shift+Y** (đổi tại `chrome://extensions/shortcuts`).
+
+Ngoài ra, công tắc **Shorts → video thường** mở mọi link `/shorts/<id>` bằng trình phát thường (`/watch?v=<id>`): cả khi mở link trực tiếp lẫn khi bấm vào Short trong YouTube. Nút Back vẫn quay về trang trước đó.
+
 Cài đặt được lưu bằng `chrome.storage.sync` và áp dụng ngay trên tab YouTube đang mở (kể cả các tab đã mở trước khi cài / cập nhật extension, không cần reload).
 
 ## Cài đặt (Load unpacked)
@@ -24,6 +28,19 @@ Cài đặt được lưu bằng `chrome.storage.sync` và áp dụng ngay trên
 2. Bật **Developer mode**
 3. Chọn **Load unpacked** → trỏ tới thư mục repo này
 4. Mở [YouTube](https://www.youtube.com), bấm icon extension để bật/tắt từng phần
+
+## Phát triển
+
+Cần Node.js 20.19+.
+
+```bash
+npm install
+npm run lint       # ESLint
+npm run package    # kiểm tra manifest + tạo dist/youtube-ui-hide-v<version>.zip
+npm run check      # lint + package (CI chạy lệnh tương tự)
+```
+
+`npm run package` báo lỗi nếu manifest hoặc popup tham chiếu tới file không tồn tại. File zip chỉ chứa những gì extension cần khi chạy và có thể upload thẳng lên Chrome Web Store. Trước khi phát hành, tăng `version` trong `manifest.json`.
 
 ## Cấu trúc
 
@@ -36,6 +53,8 @@ content/
   hide.css                     # CSS ẩn các phần UI
 shared/defaults.js             # defaults + metadata toggle
 icons/
+scripts/package.mjs            # đóng gói zip (không cần dependency)
+eslint.config.mjs
 ```
 
 ## Ghi chú

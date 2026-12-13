@@ -1,7 +1,9 @@
-/* global globalThis */
 (function (root) {
   const DEFAULT_SETTINGS = Object.freeze({
+    // Master switch: when false, nothing is hidden or redirected.
+    enabled: true,
     hideShorts: false,
+    redirectShorts: false,
     hideComments: false,
     hideRelated: false,
     hideHomeFeed: false,
@@ -15,6 +17,11 @@
       key: "hideShorts",
       label: "Shorts",
       description: "Ẩn Shorts trên feed, sidebar và shelf",
+    },
+    {
+      key: "redirectShorts",
+      label: "Shorts → video thường",
+      description: "Mở link /shorts/ bằng trình phát video thường",
     },
     {
       key: "hideComments",

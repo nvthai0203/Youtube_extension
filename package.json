@@ -1,0 +1,19 @@
+{
+  "name": "youtube-ui-hide",
+  "private": true,
+  "description": "Chrome extension to hide distracting parts of the YouTube UI",
+  "scripts": {
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "package": "node scripts/package.mjs",
+    "check": "npm run lint && npm run package"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0"
+  }
+}
