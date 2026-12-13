@@ -20,7 +20,7 @@
     for (const [key, className] of Object.entries(YTE.CLASS_MAP)) {
       // toggle(name, force) is a no-op (no mutation) when already in the
       // desired state, so this does not retrigger the observer below.
-      root.classList.toggle(className, Boolean(current[key]));
+      root.classList.toggle(className, current.enabled && Boolean(current[key]));
     }
   }
 
@@ -55,7 +55,7 @@
   }
 
   function maybeRedirectShorts(href) {
-    if (!current.redirectShorts || !isContextValid()) return;
+    if (!current.enabled || !current.redirectShorts || !isContextValid()) return;
     const target = toWatchUrl(href);
     if (!target || target === redirectingTo) return;
     redirectingTo = target;

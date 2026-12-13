@@ -2,12 +2,28 @@
 (function () {
   const listEl = document.getElementById("toggles");
   const resetBtn = document.getElementById("reset-btn");
+  const masterInput = document.getElementById("enabled");
+  const pausedNote = document.getElementById("paused-note");
+  const shortcutHint = document.getElementById("shortcut-hint");
   const SETTING_KEYS = Object.keys(YTE.DEFAULT_SETTINGS);
 
   /** key -> { row, input } so updates can be applied in place. */
   const rows = new Map();
+  let masterEnabled = YTE.DEFAULT_SETTINGS.enabled;
+
+  function setMasterState(enabled) {
+    masterEnabled = enabled;
+    masterInput.checked = enabled;
+    pausedNote.hidden = enabled;
+    listEl.classList.toggle("is-paused", !enabled);
+    for (const { input } of rows.values()) input.disabled = !enabled;
+  }
 
   function setRowState(key, checked) {
+    if (key === "enabled") {
+      setMasterState(checked);
+      return;
+    }
     const entry = rows.get(key);
     if (!entry) return;
     entry.input.checked = checked;
@@ -44,6 +60,7 @@
     input.type = "checkbox";
     input.id = meta.key;
     input.setAttribute("aria-label", meta.label);
+    input.disabled = !masterEnabled;
 
     const slider = document.createElement("span");
     slider.className = "slider";
@@ -64,13 +81,33 @@
   async function init() {
     const stored = await chrome.storage.sync.get(SETTING_KEYS);
     const settings = YTE.normalizeSettings(stored);
+    masterEnabled = settings.enabled;
 
     const fragment = document.createDocumentFragment();
     for (const meta of YTE.TOGGLE_META) {
       fragment.appendChild(createToggleRow(meta, settings[meta.key]));
     }
     listEl.replaceChildren(fragment);
+    setMasterState(settings.enabled);
+    showShortcut();
   }
+
+  /** Show the keyboard shortcut the user actually has set, if any. */
+  async function showShortcut() {
+    try {
+      const commands = await chrome.commands.getAll();
+      const command = commands.find((c) => c.name === "toggle-extension");
+      shortcutHint.textContent =
+        command && command.shortcut ? ` Phím tắt: ${command.shortcut}.` : "";
+    } catch (_) {
+      shortcutHint.textContent = "";
+    }
+  }
+
+  masterInput.addEventListener("change", () => {
+    setMasterState(masterInput.checked);
+    saveSetting("enabled", masterInput.checked);
+  });
 
   resetBtn.addEventListener("click", async () => {
     try {

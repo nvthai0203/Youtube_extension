@@ -22,6 +22,12 @@
   },
   "permissions": ["storage", "scripting"],
   "host_permissions": ["*://www.youtube.com/*", "*://m.youtube.com/*"],
+  "commands": {
+    "toggle-extension": {
+      "suggested_key": { "default": "Alt+Shift+Y" },
+      "description": "Bật/tắt toàn bộ extension"
+    }
+  },
   "background": {
     "service_worker": "background/service-worker.js"
   },

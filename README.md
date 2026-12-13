@@ -16,6 +16,8 @@ Trong popup extension, bật công tắc để ẩn:
 | **End screens** | End screen cards & overlays trong player |
 | **Live chat** | Live chat / chat replay |
 
+Công tắc tổng ở đầu popup bật/tắt toàn bộ extension mà không mất cài đặt từng mục; khi tắt, icon hiện badge **OFF**. Phím tắt mặc định: **Alt+Shift+Y** (đổi tại `chrome://extensions/shortcuts`).
+
 Ngoài ra, công tắc **Shorts → video thường** mở mọi link `/shorts/<id>` bằng trình phát thường (`/watch?v=<id>`): cả khi mở link trực tiếp lẫn khi bấm vào Short trong YouTube. Nút Back vẫn quay về trang trước đó.
 
 Cài đặt được lưu bằng `chrome.storage.sync` và áp dụng ngay trên tab YouTube đang mở (kể cả các tab đã mở trước khi cài / cập nhật extension, không cần reload).
