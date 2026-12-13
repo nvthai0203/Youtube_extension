@@ -29,6 +29,19 @@ Cài đặt được lưu bằng `chrome.storage.sync` và áp dụng ngay trên
 3. Chọn **Load unpacked** → trỏ tới thư mục repo này
 4. Mở [YouTube](https://www.youtube.com), bấm icon extension để bật/tắt từng phần
 
+## Phát triển
+
+Cần Node.js 20.19+.
+
+```bash
+npm install
+npm run lint       # ESLint
+npm run package    # kiểm tra manifest + tạo dist/youtube-ui-hide-v<version>.zip
+npm run check      # lint + package (CI chạy lệnh tương tự)
+```
+
+`npm run package` báo lỗi nếu manifest hoặc popup tham chiếu tới file không tồn tại. File zip chỉ chứa những gì extension cần khi chạy và có thể upload thẳng lên Chrome Web Store. Trước khi phát hành, tăng `version` trong `manifest.json`.
+
 ## Cấu trúc
 
 ```
@@ -40,6 +53,8 @@ content/
   hide.css                     # CSS ẩn các phần UI
 shared/defaults.js             # defaults + metadata toggle
 icons/
+scripts/package.mjs            # đóng gói zip (không cần dependency)
+eslint.config.mjs
 ```
 
 ## Ghi chú

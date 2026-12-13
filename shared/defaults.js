@@ -1,4 +1,3 @@
-/* global globalThis */
 (function (root) {
   const DEFAULT_SETTINGS = Object.freeze({
     // Master switch: when false, nothing is hidden or redirected.

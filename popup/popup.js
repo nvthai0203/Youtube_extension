@@ -1,4 +1,3 @@
-/* global chrome, YTE */
 (function () {
   const listEl = document.getElementById("toggles");
   const resetBtn = document.getElementById("reset-btn");

@@ -1,4 +1,3 @@
-/* global chrome, YTE */
 (function () {
   if (typeof YTE === "undefined") return;
 

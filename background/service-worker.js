@@ -1,4 +1,3 @@
-/* global chrome, importScripts, YTE */
 importScripts("../shared/defaults.js");
 
 const YOUTUBE_URLS = ["*://www.youtube.com/*", "*://m.youtube.com/*"];
