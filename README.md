@@ -16,6 +16,8 @@ Trong popup extension, bật công tắc để ẩn:
 | **End screens** | End screen cards & overlays trong player |
 | **Live chat** | Live chat / chat replay |
 
+Ngoài ra, công tắc **Shorts → video thường** mở mọi link `/shorts/<id>` bằng trình phát thường (`/watch?v=<id>`): cả khi mở link trực tiếp lẫn khi bấm vào Short trong YouTube. Nút Back vẫn quay về trang trước đó.
+
 Cài đặt được lưu bằng `chrome.storage.sync` và áp dụng ngay trên tab YouTube đang mở (kể cả các tab đã mở trước khi cài / cập nhật extension, không cần reload).
 
 ## Cài đặt (Load unpacked)

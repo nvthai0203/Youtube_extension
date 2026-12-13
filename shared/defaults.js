@@ -2,6 +2,7 @@
 (function (root) {
   const DEFAULT_SETTINGS = Object.freeze({
     hideShorts: false,
+    redirectShorts: false,
     hideComments: false,
     hideRelated: false,
     hideHomeFeed: false,
@@ -15,6 +16,11 @@
       key: "hideShorts",
       label: "Shorts",
       description: "Ẩn Shorts trên feed, sidebar và shelf",
+    },
+    {
+      key: "redirectShorts",
+      label: "Shorts → video thường",
+      description: "Mở link /shorts/ bằng trình phát video thường",
     },
     {
       key: "hideComments",

@@ -27,7 +27,56 @@
   function applySettings(settings) {
     current = YTE.normalizeSettings(settings);
     syncClasses();
+    maybeRedirectShorts(location.href);
   }
+
+  // --- Shorts -> regular watch page -------------------------------------
+
+  const SHORTS_PATH = /^\/shorts\/([A-Za-z0-9_-]{6,})\/?$/;
+  let redirectingTo = null;
+
+  /** Returns the /watch URL for a /shorts/<id> URL, or null. */
+  function toWatchUrl(href) {
+    let url;
+    try {
+      url = new URL(href, location.href);
+    } catch (_) {
+      return null;
+    }
+    if (url.origin !== location.origin) return null;
+    const match = SHORTS_PATH.exec(url.pathname);
+    if (!match) return null;
+
+    const watch = new URL("/watch", url.origin);
+    watch.searchParams.set("v", match[1]);
+    const start = url.searchParams.get("t");
+    if (start) watch.searchParams.set("t", start);
+    return watch.href;
+  }
+
+  function maybeRedirectShorts(href) {
+    if (!current.redirectShorts || !isContextValid()) return;
+    const target = toWatchUrl(href);
+    if (!target || target === redirectingTo) return;
+    redirectingTo = target;
+    // replace() so Back returns to the page the Short was opened from.
+    location.replace(target);
+  }
+
+  // In-app (SPA) navigations do not reload the page, so watch for them.
+  if (window.navigation && typeof window.navigation.addEventListener === "function") {
+    window.navigation.addEventListener("navigate", (event) => {
+      if (!event.destination || !event.destination.sameDocument) return;
+      const href = event.destination.url;
+      // Let YouTube's pushState finish first, then replace that entry.
+      setTimeout(() => maybeRedirectShorts(href), 0);
+    });
+  }
+  // Fallbacks for when the Navigation API is unavailable or misses a case.
+  document.addEventListener("yt-navigate-finish", () =>
+    maybeRedirectShorts(location.href)
+  );
+  window.addEventListener("popstate", () => maybeRedirectShorts(location.href));
 
   async function loadAndApply() {
     try {
