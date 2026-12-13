@@ -6,6 +6,23 @@
   const shortcutHint = document.getElementById("shortcut-hint");
   const SETTING_KEYS = Object.keys(YTE.DEFAULT_SETTINGS);
 
+  const t = (name, substitutions) => chrome.i18n.getMessage(name, substitutions);
+
+  /** Fill in static text from _locales via data-i18n* attributes. */
+  function localizePage() {
+    document.documentElement.lang = t("htmlLang") || "en";
+    document.title = t("extName");
+    for (const el of document.querySelectorAll("[data-i18n]")) {
+      el.textContent = t(el.dataset.i18n);
+    }
+    for (const el of document.querySelectorAll("[data-i18n-title]")) {
+      el.title = t(el.dataset.i18nTitle);
+    }
+    for (const el of document.querySelectorAll("[data-i18n-aria-label]")) {
+      el.setAttribute("aria-label", t(el.dataset.i18nAriaLabel));
+    }
+  }
+
   /** key -> { row, input } so updates can be applied in place. */
   const rows = new Map();
   let masterEnabled = YTE.DEFAULT_SETTINGS.enabled;
@@ -47,9 +64,9 @@
     const copy = document.createElement("div");
     copy.className = "row-copy";
     const title = document.createElement("h2");
-    title.textContent = meta.label;
+    title.textContent = t(meta.labelMessage);
     const description = document.createElement("p");
-    description.textContent = meta.description;
+    description.textContent = t(meta.descriptionMessage);
     copy.append(title, description);
 
     const switchWrap = document.createElement("div");
@@ -58,7 +75,7 @@
     const input = document.createElement("input");
     input.type = "checkbox";
     input.id = meta.key;
-    input.setAttribute("aria-label", meta.label);
+    input.setAttribute("aria-label", title.textContent);
     input.disabled = !masterEnabled;
 
     const slider = document.createElement("span");
@@ -97,7 +114,7 @@
       const commands = await chrome.commands.getAll();
       const command = commands.find((c) => c.name === "toggle-extension");
       shortcutHint.textContent =
-        command && command.shortcut ? ` Phím tắt: ${command.shortcut}.` : "";
+        command && command.shortcut ? ` ${t("shortcutHint", [command.shortcut])}` : "";
     } catch (_) {
       shortcutHint.textContent = "";
     }
@@ -129,5 +146,6 @@
     }
   });
 
+  localizePage();
   init();
 })();

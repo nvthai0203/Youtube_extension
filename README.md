@@ -6,15 +6,15 @@ Chrome extension (Manifest V3) để **ẩn / hiện** một số phần giao di
 
 Trong popup extension, bật công tắc để ẩn:
 
-| Toggle             | Ẩn gì                                                   |
-| ------------------ | ------------------------------------------------------- |
-| **Shorts**         | Shelf Shorts, mục Shorts trên sidebar, thẻ video Shorts |
-| **Comments**       | Khung bình luận dưới video                              |
-| **Related videos** | Video đề xuất (cột bên / dưới video)                    |
-| **Home feed**      | Lưới video trên trang chủ                               |
-| **Sidebar**        | Guide / mini-guide bên trái                             |
-| **End screens**    | End screen cards & overlays trong player                |
-| **Live chat**      | Live chat / chat replay                                 |
+| Công tắc (vi / en)                   | Ẩn gì                                                          |
+| ------------------------------------ | -------------------------------------------------------------- |
+| **Shorts**                           | Kệ Shorts, mục Shorts ở thanh điều hướng, thẻ video Shorts     |
+| **Bình luận** / Comments             | Khung bình luận dưới video                                     |
+| **Video đề xuất** / Related videos   | Video đề xuất (cột bên / dưới video)                           |
+| **Trang chủ** / Home feed            | Lưới video trên trang chủ                                      |
+| **Thanh bên** / Sidebar              | Thanh điều hướng bên trái (guide / mini-guide)                 |
+| **Màn hình kết thúc** / End screens  | Thẻ video, kênh ở cuối video và thẻ thông tin trong trình phát |
+| **Trò chuyện trực tiếp** / Live chat | Trò chuyện trực tiếp / phát lại trò chuyện                     |
 
 Công tắc tổng ở đầu popup bật/tắt toàn bộ extension mà không mất cài đặt từng mục; khi tắt, icon hiện badge **OFF**. Phím tắt mặc định: **Alt+Shift+Y** (đổi tại `chrome://extensions/shortcuts`).
 
@@ -39,6 +39,8 @@ npm run lint       # ESLint
 npm run format     # Prettier (định dạng lại code); format:check chỉ kiểm tra
 npm run package    # kiểm tra manifest + tạo dist/youtube-ui-hide-v<version>.zip
 npm run check      # lint + format:check + package (CI chạy các bước tương tự)
+npm run icons      # tạo lại icons/*.png từ SVG trong scripts/icons.mjs (cần Playwright)
+npm run store-images  # tạo ảnh cho Chrome Web Store vào store/images/ (cần Playwright, xem đầu file scripts/store-images.mjs)
 ```
 
 `npm run package` báo lỗi nếu manifest hoặc popup tham chiếu tới file không tồn tại. File zip chỉ chứa những gì extension cần khi chạy và có thể upload thẳng lên Chrome Web Store. Trước khi phát hành, tăng `version` trong `manifest.json`.
@@ -53,8 +55,11 @@ content/
   content.js                   # gắn class lên <html> theo setting
   hide.css                     # CSS ẩn các phần UI
 shared/defaults.js             # defaults + metadata toggle
-icons/
+icons/                         # icon16/32/48/128.png, tạo bằng scripts/icons.mjs
 scripts/package.mjs            # đóng gói zip (không cần dependency)
+_locales/{vi,en}/messages.json # chữ hiển thị theo ngôn ngữ (mặc định: en)
+store/listing.{vi,en}.md       # nội dung trang Chrome Web Store
+store/images/{vi,en}/          # ảnh chụp màn hình + ảnh quảng cáo cho Store
 eslint.config.mjs
 .prettierrc.json
 ```
@@ -65,3 +70,7 @@ eslint.config.mjs
 - Extension chỉ chạy trên `www.youtube.com` và `m.youtube.com`.
 - Yêu cầu Chrome 105+ (CSS dùng `:has()`).
 - Quyền: `storage` (lưu cài đặt), `scripting` + host permission YouTube (áp dụng vào tab đã mở sẵn khi cài/cập nhật).
+
+## Giấy phép
+
+[MIT](LICENSE)

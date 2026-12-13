@@ -1,0 +1,120 @@
+{
+  "extName": {
+    "message": "YouTube UI Hide",
+    "description": "Tên extension"
+  },
+  "extDescription": {
+    "message": "Ẩn Shorts, bình luận, video đề xuất, trang chủ, thanh bên, màn hình kết thúc, trò chuyện trực tiếp. Xem Shorts như video thường.",
+    "description": "Mô tả ngắn (tối đa 132 ký tự)"
+  },
+  "cmdToggle": {
+    "message": "Bật/tắt toàn bộ extension",
+    "description": "Mô tả phím tắt"
+  },
+  "htmlLang": {
+    "message": "vi",
+    "description": "Value of <html lang> in the popup"
+  },
+  "popupSubtitle": {
+    "message": "Ẩn các phần giao diện gây xao nhãng",
+    "description": "Popup subtitle"
+  },
+  "masterSwitchTitle": {
+    "message": "Bật/tắt toàn bộ extension",
+    "description": "Tooltip of the master switch"
+  },
+  "masterSwitchLabel": {
+    "message": "Bật extension",
+    "description": "Accessible label of the master switch"
+  },
+  "pausedNote": {
+    "message": "Extension đang tạm tắt, YouTube hiển thị bình thường.",
+    "description": "Shown while the master switch is off"
+  },
+  "resetButton": {
+    "message": "Đặt lại mặc định",
+    "description": "Reset button"
+  },
+  "footerHint": {
+    "message": "Bật công tắc = ẩn phần đó trên YouTube",
+    "description": "Popup footer hint"
+  },
+  "actionTitleOff": {
+    "message": "YouTube UI Hide (đang tắt)",
+    "description": "Toolbar tooltip while the extension is off"
+  },
+  "shortcutHint": {
+    "message": "Phím tắt: $SHORTCUT$.",
+    "description": "Appended to the paused note",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1",
+        "example": "Alt+Shift+Y"
+      }
+    }
+  },
+  "hideShorts_label": {
+    "message": "Shorts",
+    "description": "Popup switch label for hideShorts"
+  },
+  "hideShorts_desc": {
+    "message": "Ẩn Shorts trên trang chủ, thanh bên và các kệ video",
+    "description": "Popup switch description for hideShorts"
+  },
+  "redirectShorts_label": {
+    "message": "Shorts → video thường",
+    "description": "Popup switch label for redirectShorts"
+  },
+  "redirectShorts_desc": {
+    "message": "Mở link /shorts/ bằng trình phát video thường",
+    "description": "Popup switch description for redirectShorts"
+  },
+  "hideComments_label": {
+    "message": "Bình luận",
+    "description": "Popup switch label for hideComments"
+  },
+  "hideComments_desc": {
+    "message": "Ẩn phần bình luận dưới video",
+    "description": "Popup switch description for hideComments"
+  },
+  "hideRelated_label": {
+    "message": "Video đề xuất",
+    "description": "Popup switch label for hideRelated"
+  },
+  "hideRelated_desc": {
+    "message": "Ẩn video đề xuất bên cạnh / dưới video",
+    "description": "Popup switch description for hideRelated"
+  },
+  "hideHomeFeed_label": {
+    "message": "Trang chủ",
+    "description": "Popup switch label for hideHomeFeed"
+  },
+  "hideHomeFeed_desc": {
+    "message": "Ẩn lưới video trên trang chủ",
+    "description": "Popup switch description for hideHomeFeed"
+  },
+  "hideSidebar_label": {
+    "message": "Thanh bên",
+    "description": "Popup switch label for hideSidebar"
+  },
+  "hideSidebar_desc": {
+    "message": "Ẩn thanh điều hướng bên trái",
+    "description": "Popup switch description for hideSidebar"
+  },
+  "hideEndScreens_label": {
+    "message": "Màn hình kết thúc",
+    "description": "Popup switch label for hideEndScreens"
+  },
+  "hideEndScreens_desc": {
+    "message": "Ẩn các thẻ video và kênh ở cuối video",
+    "description": "Popup switch description for hideEndScreens"
+  },
+  "hideLiveChat_label": {
+    "message": "Trò chuyện trực tiếp",
+    "description": "Popup switch label for hideLiveChat"
+  },
+  "hideLiveChat_desc": {
+    "message": "Ẩn khung trò chuyện trực tiếp và phát lại trò chuyện",
+    "description": "Popup switch description for hideLiveChat"
+  }
+}

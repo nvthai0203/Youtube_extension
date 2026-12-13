@@ -12,48 +12,22 @@
     hideLiveChat: false,
   });
 
-  const TOGGLE_META = Object.freeze([
-    {
-      key: "hideShorts",
-      label: "Shorts",
-      description: "Ẩn Shorts trên feed, sidebar và shelf",
-    },
-    {
-      key: "redirectShorts",
-      label: "Shorts → video thường",
-      description: "Mở link /shorts/ bằng trình phát video thường",
-    },
-    {
-      key: "hideComments",
-      label: "Comments",
-      description: "Ẩn phần bình luận dưới video",
-    },
-    {
-      key: "hideRelated",
-      label: "Related videos",
-      description: "Ẩn video đề xuất bên cạnh / dưới video",
-    },
-    {
-      key: "hideHomeFeed",
-      label: "Home feed",
-      description: "Ẩn lưới video trên trang chủ",
-    },
-    {
-      key: "hideSidebar",
-      label: "Sidebar",
-      description: "Ẩn thanh điều hướng bên trái",
-    },
-    {
-      key: "hideEndScreens",
-      label: "End screens",
-      description: "Ẩn end screen cards khi xem video",
-    },
-    {
-      key: "hideLiveChat",
-      label: "Live chat",
-      description: "Ẩn khung live chat / chat replay",
-    },
-  ]);
+  // Order of the switches in the popup. Labels and descriptions are in
+  // _locales/*/messages.json as "<key>_label" and "<key>_desc".
+  const TOGGLE_META = Object.freeze(
+    [
+      "hideShorts",
+      "redirectShorts",
+      "hideComments",
+      "hideRelated",
+      "hideHomeFeed",
+      "hideSidebar",
+      "hideEndScreens",
+      "hideLiveChat",
+    ].map((key) =>
+      Object.freeze({ key, labelMessage: `${key}_label`, descriptionMessage: `${key}_desc` })
+    )
+  );
 
   const CLASS_MAP = Object.freeze({
     hideShorts: "yte-hide-shorts",
