@@ -25,7 +25,7 @@ WHAT YOU CAN HIDE
 • Live chat: live chat and chat replay
 
 WATCH SHORTS AS REGULAR VIDEOS
-Turn on the Shorts switch labelled "Shorts → video thường" to open every Shorts link in the standard video player, with a seek bar, playback speed and theater mode. It works both when you click a Short inside YouTube and when you open a shared Shorts link. The Back button still takes you to where you were.
+Turn on "Shorts → regular video" to open every Shorts link in the standard video player, with a seek bar, playback speed and theater mode. It works both when you click a Short inside YouTube and when you open a shared Shorts link. The Back button still takes you to where you were.
 
 QUICK ON/OFF
 • A master switch at the top of the popup pauses the whole extension while keeping each setting.
@@ -47,7 +47,7 @@ Source code is available under the MIT license: https://github.com/nvthai0203/Yo
 NOTE
 YouTube changes its layout often. If something stops being hidden, please report it on the GitHub page above so it can be fixed.
 
-The extension's interface is currently in Vietnamese.
+The extension is available in English and Vietnamese and follows your Chrome language.
 
 YouTube UI Hide is an independent extension. It is not affiliated with, sponsored by or endorsed by YouTube or Google LLC.
 ```
@@ -83,4 +83,4 @@ No. All code is included in the extension package; no remote code is loaded or e
 
 ## Images
 
-Same as the Vietnamese listing (screenshots 1280×800 or 640×400, icon `icons/icon128.png`, optional 440×280 promo tile). If the screenshots show the Vietnamese popup, that is accurate for the current version.
+Same as the Vietnamese listing (screenshots 1280×800 or 640×400, icon `icons/icon128.png`, optional 440×280 promo tile). For the English listing, take screenshots with Chrome set to English so the popup is in English.

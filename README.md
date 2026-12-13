@@ -55,7 +55,7 @@ content/
 shared/defaults.js             # defaults + metadata toggle
 icons/
 scripts/package.mjs            # đóng gói zip (không cần dependency)
-_locales/{vi,en}/messages.json # tên + mô tả extension theo ngôn ngữ (mặc định: vi)
+_locales/{vi,en}/messages.json # chữ hiển thị theo ngôn ngữ (mặc định: en)
 store/listing.{vi,en}.md       # nội dung trang Chrome Web Store
 eslint.config.mjs
 .prettierrc.json

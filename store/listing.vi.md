@@ -37,6 +37,7 @@ TIỆN LỢI
 • Cài đặt được đồng bộ giữa các máy khi bạn bật đồng bộ Chrome.
 • Hoạt động trên www.youtube.com và m.youtube.com.
 • Ẩn giao diện bằng CSS nên rất nhẹ.
+• Giao diện tiếng Việt và tiếng Anh, tự theo ngôn ngữ của Chrome.
 
 QUYỀN RIÊNG TƯ
 Extension không thu thập, không lưu và không gửi đi bất kỳ dữ liệu cá nhân hay lịch sử xem nào. Chỉ các lựa chọn bật/tắt của bạn được lưu trong bộ nhớ của Chrome. Không có máy chủ, không theo dõi, không quảng cáo.
