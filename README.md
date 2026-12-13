@@ -16,7 +16,7 @@ Trong popup extension, bật công tắc để ẩn:
 | **End screens** | End screen cards & overlays trong player |
 | **Live chat** | Live chat / chat replay |
 
-Cài đặt được lưu bằng `chrome.storage.sync` và áp dụng ngay trên tab YouTube đang mở.
+Cài đặt được lưu bằng `chrome.storage.sync` và áp dụng ngay trên tab YouTube đang mở (kể cả các tab đã mở trước khi cài / cập nhật extension, không cần reload).
 
 ## Cài đặt (Load unpacked)
 
@@ -29,7 +29,7 @@ Cài đặt được lưu bằng `chrome.storage.sync` và áp dụng ngay trên
 
 ```
 manifest.json
-background/service-worker.js   # khởi tạo defaults khi cài
+background/service-worker.js   # khởi tạo defaults + chèn script vào tab đang mở khi cài/cập nhật
 popup/                         # UI toggle
 content/
   content.js                   # gắn class lên <html> theo setting
@@ -42,3 +42,5 @@ icons/
 
 - YouTube thường xuyên đổi DOM/CSS. Nếu một toggle không còn ăn, cập nhật selector trong `content/hide.css`.
 - Extension chỉ chạy trên `www.youtube.com` và `m.youtube.com`.
+- Yêu cầu Chrome 105+ (CSS dùng `:has()`).
+- Quyền: `storage` (lưu cài đặt), `scripting` + host permission YouTube (áp dụng vào tab đã mở sẵn khi cài/cập nhật).

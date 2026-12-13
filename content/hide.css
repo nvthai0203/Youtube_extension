@@ -16,7 +16,6 @@ html.yte-hide-shorts ytm-reel-shelf-renderer {
 
 /* Comments */
 html.yte-hide-comments #comments,
-html.yte-hide-comments ytd-comments#comments,
 html.yte-hide-comments ytd-item-section-renderer#comments-section,
 html.yte-hide-comments ytm-comments-entry-point-teaser-renderer,
 html.yte-hide-comments #comments-button {
@@ -25,7 +24,6 @@ html.yte-hide-comments #comments-button {
 
 /* Related / watch-next recommendations */
 html.yte-hide-related #related,
-html.yte-hide-related #secondary-inner > #related,
 html.yte-hide-related ytd-watch-next-secondary-results-renderer,
 html.yte-hide-related #items.ytd-watch-next-secondary-results-renderer,
 html.yte-hide-related ytm-item-section-renderer[section-identifier="related-items"] {
@@ -68,7 +66,6 @@ html.yte-hide-end-screens .ytp-ce-covering-overlay,
 html.yte-hide-end-screens .ytp-cards-teaser,
 html.yte-hide-end-screens .ytp-endscreen-content,
 html.yte-hide-end-screens .ytp-scroll-min,
-html.yte-hide-end-screens .ytp-paid-content-overlay,
 html.yte-hide-end-screens .ytp-suggestion-set {
   display: none !important;
   visibility: hidden !important;
