@@ -39,6 +39,7 @@ npm run lint       # ESLint
 npm run format     # Prettier (định dạng lại code); format:check chỉ kiểm tra
 npm run package    # kiểm tra manifest + tạo dist/youtube-ui-hide-v<version>.zip
 npm run check      # lint + format:check + package (CI chạy các bước tương tự)
+npm run icons      # tạo lại icons/*.png từ SVG trong scripts/icons.mjs (cần Playwright)
 npm run store-images  # tạo ảnh cho Chrome Web Store vào store/images/ (cần Playwright, xem đầu file scripts/store-images.mjs)
 ```
 
@@ -54,7 +55,7 @@ content/
   content.js                   # gắn class lên <html> theo setting
   hide.css                     # CSS ẩn các phần UI
 shared/defaults.js             # defaults + metadata toggle
-icons/
+icons/                         # icon16/32/48/128.png, tạo bằng scripts/icons.mjs
 scripts/package.mjs            # đóng gói zip (không cần dependency)
 _locales/{vi,en}/messages.json # chữ hiển thị theo ngôn ngữ (mặc định: en)
 store/listing.{vi,en}.md       # nội dung trang Chrome Web Store

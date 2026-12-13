@@ -10,6 +10,7 @@
     "format:check": "prettier --check .",
     "package": "node scripts/package.mjs",
     "check": "npm run lint && npm run format:check && npm run package",
+    "icons": "node scripts/icons.mjs",
     "store-images": "node scripts/store-images.mjs"
   },
   "engines": {
