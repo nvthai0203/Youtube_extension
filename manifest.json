@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "YouTube UI Hide",
-  "description": "Bật/tắt các phần giao diện YouTube: Shorts, Comments, Related, Home feed, Sidebar, End screens, Live chat.",
+  "description": "Ẩn Shorts, bình luận, video đề xuất, trang chủ, sidebar, end screen, live chat. Xem Shorts như video thường. Có phím tắt bật/tắt.",
   "version": "1.1.0",
   "minimum_chrome_version": "105",
   "icons": {

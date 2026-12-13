@@ -41,6 +41,18 @@ if (!/^\d+(\.\d+){0,3}$/.test(manifest.version || "")) {
   fail(`Invalid version "${manifest.version}" (expected 1-4 dot-separated integers)`);
 }
 
+// Chrome Web Store limits (counted in characters).
+for (const [field, max] of [
+  ["name", 75],
+  ["short_name", 12],
+  ["description", 132],
+]) {
+  const value = manifest[field];
+  if (value !== undefined && [...value].length > max) {
+    fail(`manifest ${field} is ${[...value].length} characters (Store limit ${max})`);
+  }
+}
+
 const files = [...new Set(INCLUDE.flatMap(listFiles))].sort();
 const packed = new Set(files);
 
