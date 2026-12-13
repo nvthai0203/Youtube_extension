@@ -45,6 +45,13 @@ npm run store-images  # tạo ảnh cho Chrome Web Store vào store/images/ (c�
 
 `npm run package` báo lỗi nếu manifest hoặc popup tham chiếu tới file không tồn tại. File zip chỉ chứa những gì extension cần khi chạy và có thể upload thẳng lên Chrome Web Store. Trước khi phát hành, tăng `version` trong `manifest.json`.
 
+## Phát hành
+
+1. Tăng `version` trong `manifest.json` (ví dụ `1.2.0`), merge vào `main`.
+2. Trên GitHub, tạo release với tag `v` + version (ví dụ `v1.2.0`) trỏ vào `main` rồi bấm **Publish**.
+3. Workflow `.github/workflows/release.yml` tự chạy: kiểm tra tag khớp version trong manifest, chạy lint và định dạng, đóng gói, rồi đính kèm `youtube-ui-hide-v<version>.zip` và file `.sha256` vào release (khoảng 1 phút). Nếu tag không khớp version, workflow báo lỗi và không đính kèm gì.
+4. Tải file zip từ release để upload lên Chrome Web Store.
+
 ## Cấu trúc
 
 ```
