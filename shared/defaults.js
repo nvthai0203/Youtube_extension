@@ -69,8 +69,7 @@
     const source = raw && typeof raw === "object" ? raw : {};
     const next = {};
     for (const key of Object.keys(DEFAULT_SETTINGS)) {
-      next[key] =
-        typeof source[key] === "boolean" ? source[key] : DEFAULT_SETTINGS[key];
+      next[key] = typeof source[key] === "boolean" ? source[key] : DEFAULT_SETTINGS[key];
     }
     return next;
   }

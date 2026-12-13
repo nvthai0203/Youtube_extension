@@ -6,15 +6,15 @@ Chrome extension (Manifest V3) để **ẩn / hiện** một số phần giao di
 
 Trong popup extension, bật công tắc để ẩn:
 
-| Toggle | Ẩn gì |
-| --- | --- |
-| **Shorts** | Shelf Shorts, mục Shorts trên sidebar, thẻ video Shorts |
-| **Comments** | Khung bình luận dưới video |
-| **Related videos** | Video đề xuất (cột bên / dưới video) |
-| **Home feed** | Lưới video trên trang chủ |
-| **Sidebar** | Guide / mini-guide bên trái |
-| **End screens** | End screen cards & overlays trong player |
-| **Live chat** | Live chat / chat replay |
+| Toggle             | Ẩn gì                                                   |
+| ------------------ | ------------------------------------------------------- |
+| **Shorts**         | Shelf Shorts, mục Shorts trên sidebar, thẻ video Shorts |
+| **Comments**       | Khung bình luận dưới video                              |
+| **Related videos** | Video đề xuất (cột bên / dưới video)                    |
+| **Home feed**      | Lưới video trên trang chủ                               |
+| **Sidebar**        | Guide / mini-guide bên trái                             |
+| **End screens**    | End screen cards & overlays trong player                |
+| **Live chat**      | Live chat / chat replay                                 |
 
 Công tắc tổng ở đầu popup bật/tắt toàn bộ extension mà không mất cài đặt từng mục; khi tắt, icon hiện badge **OFF**. Phím tắt mặc định: **Alt+Shift+Y** (đổi tại `chrome://extensions/shortcuts`).
 
@@ -36,8 +36,9 @@ Cần Node.js 20.19+.
 ```bash
 npm install
 npm run lint       # ESLint
+npm run format     # Prettier (định dạng lại code); format:check chỉ kiểm tra
 npm run package    # kiểm tra manifest + tạo dist/youtube-ui-hide-v<version>.zip
-npm run check      # lint + package (CI chạy lệnh tương tự)
+npm run check      # lint + format:check + package (CI chạy các bước tương tự)
 ```
 
 `npm run package` báo lỗi nếu manifest hoặc popup tham chiếu tới file không tồn tại. File zip chỉ chứa những gì extension cần khi chạy và có thể upload thẳng lên Chrome Web Store. Trước khi phát hành, tăng `version` trong `manifest.json`.
@@ -55,6 +56,7 @@ shared/defaults.js             # defaults + metadata toggle
 icons/
 scripts/package.mjs            # đóng gói zip (không cần dependency)
 eslint.config.mjs
+.prettierrc.json
 ```
 
 ## Ghi chú

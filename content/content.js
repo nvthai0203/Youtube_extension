@@ -72,9 +72,7 @@
     });
   }
   // Fallbacks for when the Navigation API is unavailable or misses a case.
-  document.addEventListener("yt-navigate-finish", () =>
-    maybeRedirectShorts(location.href)
-  );
+  document.addEventListener("yt-navigate-finish", () => maybeRedirectShorts(location.href));
   window.addEventListener("popstate", () => maybeRedirectShorts(location.href));
 
   async function loadAndApply() {
@@ -89,9 +87,7 @@
   chrome.storage.onChanged.addListener((changes, areaName) => {
     if (areaName !== "sync") return;
 
-    const touched = SETTING_KEYS.some((key) =>
-      Object.prototype.hasOwnProperty.call(changes, key)
-    );
+    const touched = SETTING_KEYS.some((key) => Object.prototype.hasOwnProperty.call(changes, key));
     if (!touched) return;
 
     const next = { ...current };

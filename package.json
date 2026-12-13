@@ -5,8 +5,10 @@
   "scripts": {
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "package": "node scripts/package.mjs",
-    "check": "npm run lint && npm run package"
+    "check": "npm run lint && npm run format:check && npm run package"
   },
   "engines": {
     "node": ">=20.19"
@@ -14,6 +16,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "eslint": "^10.17.0",
-    "globals": "^17.15.0"
+    "globals": "^17.15.0",
+    "prettier": "3.10.2"
   }
 }

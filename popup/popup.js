@@ -125,10 +125,7 @@
     for (const key of SETTING_KEYS) {
       if (!Object.prototype.hasOwnProperty.call(changes, key)) continue;
       const { newValue } = changes[key];
-      setRowState(
-        key,
-        typeof newValue === "boolean" ? newValue : YTE.DEFAULT_SETTINGS[key]
-      );
+      setRowState(key, typeof newValue === "boolean" ? newValue : YTE.DEFAULT_SETTINGS[key]);
     }
   });
 
