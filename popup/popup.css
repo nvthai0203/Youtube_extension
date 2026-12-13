@@ -27,8 +27,7 @@ body {
   color: var(--text);
   background:
     radial-gradient(120% 80% at 0% 0%, rgba(255, 59, 48, 0.18), transparent 55%),
-    radial-gradient(100% 70% at 100% 0%, rgba(52, 199, 89, 0.08), transparent 45%),
-    var(--bg);
+    radial-gradient(100% 70% at 100% 0%, rgba(52, 199, 89, 0.08), transparent 45%), var(--bg);
   font: 13px/1.45 var(--font);
 }
 
@@ -100,9 +99,10 @@ h1 {
   padding: 12px 12px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent),
-    var(--panel);
-  transition: border-color 0.2s ease, transform 0.15s ease;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent), var(--panel);
+  transition:
+    border-color 0.2s ease,
+    transform 0.15s ease;
 }
 
 .row:hover {
@@ -191,7 +191,9 @@ h1 {
   font: inherit;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .reset-btn:hover {

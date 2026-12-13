@@ -140,5 +140,7 @@ writeFileSync(outFile, archive);
 
 const kb = (n) => `${(n / 1024).toFixed(1)} KB`;
 const rawSize = entries.reduce((sum, e) => sum + e.data.length, 0);
-console.log(`✔ ${toPosix(relative(ROOT, outFile))}: ${entries.length} files, ${kb(rawSize)} → ${kb(archive.length)}`);
+console.log(
+  `✔ ${toPosix(relative(ROOT, outFile))}: ${entries.length} files, ${kb(rawSize)} → ${kb(archive.length)}`
+);
 for (const { name } of entries) console.log(`  ${name}`);
