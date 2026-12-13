@@ -31,7 +31,7 @@ async function updateAction(enabled) {
   await chrome.action.setBadgeText({ text: enabled ? "" : "OFF" });
   await chrome.action.setBadgeBackgroundColor({ color: "#6b7280" });
   await chrome.action.setTitle({
-    title: enabled ? "YouTube UI Hide" : "YouTube UI Hide (đang tắt)",
+    title: chrome.i18n.getMessage(enabled ? "extName" : "actionTitleOff"),
   });
 }
 

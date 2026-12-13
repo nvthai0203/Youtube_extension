@@ -90,6 +90,20 @@ function resolveAll(field, value) {
   return out;
 }
 
+// Every locale must translate the same keys as the default locale.
+if (manifest.default_locale) {
+  const expected = Object.keys(locales[manifest.default_locale]);
+  for (const locale of localeNames) {
+    const keys = new Set(Object.keys(locales[locale]));
+    const missing = expected.filter((key) => !keys.has(key));
+    const extra = [...keys].filter((key) => !(key in locales[manifest.default_locale]));
+    if (missing.length) fail(`_locales/${locale} is missing: ${missing.join(", ")}`);
+    if (extra.length) {
+      fail(`_locales/${locale} has keys not in ${manifest.default_locale}: ${extra.join(", ")}`);
+    }
+  }
+}
+
 // Chrome Web Store limits (counted in characters), checked in every locale.
 for (const [field, max] of [
   ["name", 75],
@@ -129,6 +143,17 @@ for (const page of files.filter((f) => f.endsWith(".html"))) {
   for (const [, url] of html.matchAll(/\b(?:src|href)="([^"]+)"/g)) {
     if (/^[a-z]+:|^#|^\/\//i.test(url)) continue; // external or anchor
     referenced.push(posix.normalize(posix.join(posix.dirname(page), url)));
+  }
+}
+
+// Messages used by data-i18n* attributes in extension pages must exist.
+if (localeNames.length) {
+  const defaults = locales[manifest.default_locale];
+  for (const page of files.filter((f) => f.endsWith(".html"))) {
+    const html = readFileSync(join(ROOT, page), "utf8");
+    for (const [, key] of html.matchAll(/\bdata-i18n(?:-[\w-]+)?="([^"]+)"/g)) {
+      if (!defaults[key.toLowerCase()]) fail(`${page} uses message "${key}" not in _locales`);
+    }
   }
 }
 

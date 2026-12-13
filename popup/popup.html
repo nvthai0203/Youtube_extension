@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -12,24 +12,24 @@
         <img class="brand-icon" src="../icons/icon48.png" alt="" width="28" height="28" />
         <div>
           <h1>YouTube UI Hide</h1>
-          <p class="subtitle">Ẩn các phần giao diện gây xao nhãng</p>
+          <p class="subtitle" data-i18n="popupSubtitle"></p>
         </div>
       </div>
-      <label class="switch" title="Bật/tắt toàn bộ extension">
-        <input type="checkbox" id="enabled" aria-label="Bật extension" checked />
+      <label class="switch" data-i18n-title="masterSwitchTitle">
+        <input type="checkbox" id="enabled" data-i18n-aria-label="masterSwitchLabel" checked />
         <span class="slider"></span>
       </label>
     </header>
 
     <p id="paused-note" class="paused-note" hidden>
-      Extension đang tạm tắt, YouTube hiển thị bình thường.<span id="shortcut-hint"></span>
+      <span data-i18n="pausedNote"></span><span id="shortcut-hint"></span>
     </p>
 
     <main id="toggles" class="toggles"></main>
 
     <footer class="footer">
-      <button type="button" id="reset-btn" class="reset-btn">Đặt lại mặc định</button>
-      <p class="hint">Bật công tắc = ẩn phần đó trên YouTube</p>
+      <button type="button" id="reset-btn" class="reset-btn" data-i18n="resetButton"></button>
+      <p class="hint" data-i18n="footerHint"></p>
     </footer>
 
     <script src="../shared/defaults.js"></script>

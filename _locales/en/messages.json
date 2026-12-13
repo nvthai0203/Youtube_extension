@@ -10,5 +10,111 @@
   "cmdToggle": {
     "message": "Turn the whole extension on/off",
     "description": "Keyboard shortcut description"
+  },
+  "htmlLang": {
+    "message": "en",
+    "description": "Value of <html lang> in the popup"
+  },
+  "popupSubtitle": {
+    "message": "Hide distracting parts of the interface",
+    "description": "Popup subtitle"
+  },
+  "masterSwitchTitle": {
+    "message": "Turn the whole extension on/off",
+    "description": "Tooltip of the master switch"
+  },
+  "masterSwitchLabel": {
+    "message": "Enable extension",
+    "description": "Accessible label of the master switch"
+  },
+  "pausedNote": {
+    "message": "The extension is paused; YouTube looks as usual.",
+    "description": "Shown while the master switch is off"
+  },
+  "resetButton": {
+    "message": "Reset to defaults",
+    "description": "Reset button"
+  },
+  "footerHint": {
+    "message": "Switch on = hide that part on YouTube",
+    "description": "Popup footer hint"
+  },
+  "actionTitleOff": {
+    "message": "YouTube UI Hide (off)",
+    "description": "Toolbar tooltip while the extension is off"
+  },
+  "shortcutHint": {
+    "message": "Shortcut: $SHORTCUT$.",
+    "description": "Appended to the paused note",
+    "placeholders": {
+      "shortcut": {
+        "content": "$1",
+        "example": "Alt+Shift+Y"
+      }
+    }
+  },
+  "hideShorts_label": {
+    "message": "Shorts",
+    "description": "Popup switch label for hideShorts"
+  },
+  "hideShorts_desc": {
+    "message": "Hide Shorts in feeds, the sidebar and shelves",
+    "description": "Popup switch description for hideShorts"
+  },
+  "redirectShorts_label": {
+    "message": "Shorts → regular video",
+    "description": "Popup switch label for redirectShorts"
+  },
+  "redirectShorts_desc": {
+    "message": "Open /shorts/ links in the regular video player",
+    "description": "Popup switch description for redirectShorts"
+  },
+  "hideComments_label": {
+    "message": "Comments",
+    "description": "Popup switch label for hideComments"
+  },
+  "hideComments_desc": {
+    "message": "Hide the comment section below videos",
+    "description": "Popup switch description for hideComments"
+  },
+  "hideRelated_label": {
+    "message": "Related videos",
+    "description": "Popup switch label for hideRelated"
+  },
+  "hideRelated_desc": {
+    "message": "Hide suggested videos beside or below the video",
+    "description": "Popup switch description for hideRelated"
+  },
+  "hideHomeFeed_label": {
+    "message": "Home feed",
+    "description": "Popup switch label for hideHomeFeed"
+  },
+  "hideHomeFeed_desc": {
+    "message": "Hide the video grid on the home page",
+    "description": "Popup switch description for hideHomeFeed"
+  },
+  "hideSidebar_label": {
+    "message": "Sidebar",
+    "description": "Popup switch label for hideSidebar"
+  },
+  "hideSidebar_desc": {
+    "message": "Hide the navigation menu on the left",
+    "description": "Popup switch description for hideSidebar"
+  },
+  "hideEndScreens_label": {
+    "message": "End screens",
+    "description": "Popup switch label for hideEndScreens"
+  },
+  "hideEndScreens_desc": {
+    "message": "Hide end screen cards while watching",
+    "description": "Popup switch description for hideEndScreens"
+  },
+  "hideLiveChat_label": {
+    "message": "Live chat",
+    "description": "Popup switch label for hideLiveChat"
+  },
+  "hideLiveChat_desc": {
+    "message": "Hide live chat and chat replay",
+    "description": "Popup switch description for hideLiveChat"
   }
 }
