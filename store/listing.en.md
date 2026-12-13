@@ -83,4 +83,14 @@ No. All code is included in the extension package; no remote code is loaded or e
 
 ## Images
 
-Same as the Vietnamese listing (screenshots 1280×800 or 640×400, icon `icons/icon128.png`, optional 440×280 promo tile). For the English listing, take screenshots with Chrome set to English so the popup is in English.
+Ready in `store/images/en/` (Vietnamese in `store/images/vi/`); regenerate with `npm run store-images`:
+
+- Screenshots, 1280×800, 24-bit PNG (upload in this order):
+  1. `1-hide.png`: hide distracting parts
+  2. `2-shorts.png`: watch Shorts as regular videos
+  3. `3-pause.png`: master switch and shortcut
+  4. `4-private.png`: privacy
+- Small promo tile, 440×280: `promo-440x280.png`
+- Icon, 128×128: `icons/icon128.png`
+
+The images show the extension's real popup. You may add one real before/after screenshot of YouTube (up to 5 screenshots).

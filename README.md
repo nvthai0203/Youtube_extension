@@ -39,6 +39,7 @@ npm run lint       # ESLint
 npm run format     # Prettier (định dạng lại code); format:check chỉ kiểm tra
 npm run package    # kiểm tra manifest + tạo dist/youtube-ui-hide-v<version>.zip
 npm run check      # lint + format:check + package (CI chạy các bước tương tự)
+npm run store-images  # tạo ảnh cho Chrome Web Store vào store/images/ (cần Playwright, xem đầu file scripts/store-images.mjs)
 ```
 
 `npm run package` báo lỗi nếu manifest hoặc popup tham chiếu tới file không tồn tại. File zip chỉ chứa những gì extension cần khi chạy và có thể upload thẳng lên Chrome Web Store. Trước khi phát hành, tăng `version` trong `manifest.json`.
@@ -57,6 +58,7 @@ icons/
 scripts/package.mjs            # đóng gói zip (không cần dependency)
 _locales/{vi,en}/messages.json # chữ hiển thị theo ngôn ngữ (mặc định: en)
 store/listing.{vi,en}.md       # nội dung trang Chrome Web Store
+store/images/{vi,en}/          # ảnh chụp màn hình + ảnh quảng cáo cho Store
 eslint.config.mjs
 .prettierrc.json
 ```

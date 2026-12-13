@@ -9,7 +9,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "package": "node scripts/package.mjs",
-    "check": "npm run lint && npm run format:check && npm run package"
+    "check": "npm run lint && npm run format:check && npm run package",
+    "store-images": "node scripts/store-images.mjs"
   },
   "engines": {
     "node": ">=20.19"

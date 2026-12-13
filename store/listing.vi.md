@@ -80,6 +80,14 @@ Không. Toàn bộ mã nằm trong gói extension; không tải hay thực thi m
 
 ## Hình ảnh cần chuẩn bị
 
-- Ảnh chụp màn hình: ít nhất 1 ảnh, kích thước 1280×800 hoặc 640×400. Gợi ý: popup cạnh trang chủ YouTube đã ẩn feed; trang xem video đã ẩn bình luận và video đề xuất.
-- Icon 128×128: dùng `icons/icon128.png`.
-- Ảnh quảng cáo nhỏ 440×280 (tùy chọn nhưng nên có).
+Đã có sẵn trong `store/images/vi/` (bản tiếng Anh ở `store/images/en/`), tạo lại bằng `npm run store-images`:
+
+- Ảnh chụp màn hình 1280×800, PNG 24-bit (theo thứ tự upload):
+  1. `1-hide.png`: ẩn các phần gây xao nhãng
+  2. `2-shorts.png`: xem Shorts như video thường
+  3. `3-pause.png`: công tắc tổng và phím tắt
+  4. `4-private.png`: quyền riêng tư
+- Ảnh quảng cáo nhỏ 440×280: `promo-440x280.png`
+- Icon 128×128: `icons/icon128.png`
+
+Ảnh dùng popup thật của extension. Nếu muốn, bạn có thể thêm 1 ảnh chụp YouTube thật trước/sau khi ẩn (tối đa 5 ảnh).
