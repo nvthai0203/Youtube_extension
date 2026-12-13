@@ -55,6 +55,7 @@ content/
 shared/defaults.js             # defaults + metadata toggle
 icons/
 scripts/package.mjs            # đóng gói zip (không cần dependency)
+store/listing.vi.md            # nội dung trang Chrome Web Store
 eslint.config.mjs
 .prettierrc.json
 ```
