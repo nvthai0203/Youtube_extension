@@ -2,6 +2,7 @@
   "name": "youtube-ui-hide",
   "private": true,
   "description": "Chrome extension to hide distracting parts of the YouTube UI",
+  "license": "MIT",
   "scripts": {
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",

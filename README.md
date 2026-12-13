@@ -65,3 +65,7 @@ eslint.config.mjs
 - Extension chỉ chạy trên `www.youtube.com` và `m.youtube.com`.
 - Yêu cầu Chrome 105+ (CSS dùng `:has()`).
 - Quyền: `storage` (lưu cài đặt), `scripting` + host permission YouTube (áp dụng vào tab đã mở sẵn khi cài/cập nhật).
+
+## Giấy phép
+
+[MIT](LICENSE)
