@@ -149,8 +149,8 @@ const BASE_CSS = `
     font-family: Inter, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
     color: #f3f5f7;
     background:
-      radial-gradient(90% 70% at 0% 0%, rgba(255, 59, 48, 0.22), transparent 60%),
-      radial-gradient(70% 60% at 100% 100%, rgba(255, 59, 48, 0.10), transparent 60%),
+      radial-gradient(90% 70% at 0% 0%, rgba(20, 184, 166, 0.22), transparent 60%),
+      radial-gradient(70% 60% at 100% 100%, rgba(20, 184, 166, 0.10), transparent 60%),
       #0f1115;
     -webkit-font-smoothing: antialiased;
   }
@@ -197,20 +197,20 @@ function screenshotHtml(copy, shot, popupDataUrl, popupSize) {
     p.lead { margin-top: 20px; font-size: 22px; line-height: 1.5; color: #a9b1bc; max-width: 560px; }
     .chips { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 10px; list-style: none; max-width: 600px; }
     .chips li { padding: 9px 16px 9px 14px; border-radius: 999px; font-size: 18px; font-weight: 600;
-                background: rgba(255, 59, 48, 0.14); border: 1px solid rgba(255, 59, 48, 0.4); }
-    .chips li::before { content: "✓"; margin-right: 8px; color: #ff6b61; }
+                background: rgba(20, 184, 166, 0.14); border: 1px solid rgba(20, 184, 166, 0.45); }
+    .chips li::before { content: "✓"; margin-right: 8px; color: #2dd4bf; }
     .bullets { margin-top: 32px; list-style: none; display: grid; gap: 14px; }
     .bullets li { font-size: 21px; font-weight: 500; display: flex; align-items: center; gap: 14px; }
     .bullets li::before { content: "✓"; flex: none; width: 30px; height: 30px; border-radius: 50%;
                           display: grid; place-items: center; font-size: 16px; font-weight: 700;
-                          background: rgba(52, 199, 89, 0.16); color: #4cd964; }
+                          background: rgba(20, 184, 166, 0.16); color: #2dd4bf; }
     .urls { margin-top: 36px; display: grid; gap: 10px; justify-items: start; }
     .url { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 21px; padding: 14px 20px;
            border-radius: 12px; background: #171a21; border: 1px solid rgba(255,255,255,0.1); }
     .url.from { color: #8b93a0; text-decoration: line-through; text-decoration-color: rgba(255,59,48,0.8); }
-    .url.to { border-color: rgba(52, 199, 89, 0.5); }
+    .url.to { border-color: rgba(20, 184, 166, 0.55); }
     .url b { font-weight: 700; color: #f3f5f7; }
-    .url.from b { color: #ff6b61; } .url.to b { color: #4cd964; }
+    .url.from b { color: #ff6b61; } .url.to b { color: #2dd4bf; }
     .arrow { font-size: 26px; color: #8b93a0; padding-left: 24px; }
     .pause { margin-top: 36px; display: flex; align-items: center; gap: 36px; }
     .toolbar { position: relative; width: 76px; height: 76px; border-radius: 18px; background: #171a21;
